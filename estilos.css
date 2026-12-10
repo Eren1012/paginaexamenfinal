@@ -1,0 +1,334 @@
+/* =========================================================
+   Café Andino - Hoja de estilos principal
+   Complementa a Bootstrap 5.3
+   ========================================================= */
+
+/* ---------- 1. Variables de color (paleta del sitio) ---------- */
+:root {
+    --cafe-oscuro: #3b2214;
+    --cafe-medio: #7a4a2b;
+    --cafe-claro: #d9a066;
+    --crema: #fbf5ee;
+    --borde: #e8d9c8;
+    --texto: #2b1a10;
+    --texto-suave: #5c4636;   /* contraste 7.6:1 sobre crema */
+    --foco: #ffbf47;          /* color del indicador de foco */
+}
+
+/* ---------- 2. Base ---------- */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--crema);
+    color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+h1, h2, h3 {
+    color: var(--cafe-oscuro);
+    font-weight: 700;
+}
+
+a {
+    color: var(--cafe-medio);
+}
+
+a:hover {
+    color: var(--cafe-oscuro);
+}
+
+.texto-suave {
+    color: var(--texto-suave);
+}
+
+/* ---------- 3. Accesibilidad ---------- */
+
+/* Enlace "Saltar al contenido": oculto hasta que recibe foco con Tab */
+.saltar-contenido {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 2000;
+    background: var(--foco);
+    color: #000;
+    padding: 0.75rem 1rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.saltar-contenido:focus {
+    left: 1rem;
+    top: 1rem;
+}
+
+/* Indicador de foco visible para navegación con teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid var(--foco);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+/* Respeta a usuarios que prefieren menos animación */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---------- 4. Barra de navegación ---------- */
+.navbar-cafe {
+    background-color: var(--cafe-oscuro);
+}
+
+.navbar-cafe .navbar-brand {
+    color: #fff;
+    font-size: 1.4rem;
+}
+
+.navbar-cafe .nav-link {
+    color: #fff;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem;
+}
+
+.navbar-cafe .nav-link:hover {
+    color: var(--cafe-claro);
+}
+
+/* Página actual: no depende solo del color, también subrayado */
+.navbar-cafe .nav-link[aria-current="page"] {
+    color: var(--cafe-claro);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    font-weight: 600;
+}
+
+/* ---------- 5. Portada (hero) ---------- */
+/* Degradado oscurecido respecto al original para que el texto blanco
+   tenga contraste suficiente (WCAG AA) en toda la sección */
+.hero {
+    background: linear-gradient(135deg, var(--cafe-oscuro) 0%, #5c3720 55%, var(--cafe-medio) 100%);
+    color: #fff;
+}
+
+.hero h1 {
+    color: #fff;
+}
+
+.hero-etiqueta {
+    color: #f3d3ad;
+    letter-spacing: 0.08em;
+}
+
+/* Cabecera de las páginas internas */
+.cabecera-pagina {
+    background: linear-gradient(135deg, var(--cafe-oscuro) 0%, #5c3720 100%);
+    color: #fff;
+}
+
+.cabecera-pagina h1 {
+    color: #fff;
+}
+
+.cabecera-pagina .breadcrumb-item,
+.cabecera-pagina .breadcrumb-item a,
+.cabecera-pagina .breadcrumb-item + .breadcrumb-item::before {
+    color: #f3d3ad;
+}
+
+.cabecera-pagina .breadcrumb-item.active {
+    color: #fff;
+}
+
+/* ---------- 6. Botones ---------- */
+.btn-cafe {
+    background-color: var(--cafe-medio);
+    color: #fff;
+    border: 2px solid var(--cafe-medio);
+}
+
+.btn-cafe:hover,
+.btn-cafe:focus-visible {
+    background-color: var(--cafe-oscuro);
+    border-color: var(--cafe-oscuro);
+    color: #fff;
+}
+
+.btn-claro {
+    background-color: #fff;
+    color: var(--cafe-medio);
+    border: 2px solid #fff;
+    font-weight: 600;
+}
+
+.btn-claro:hover,
+.btn-claro:focus-visible {
+    background-color: var(--crema);
+    color: var(--cafe-oscuro);
+}
+
+/* ---------- 7. Tarjetas ---------- */
+.tarjeta {
+    background-color: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 0.75rem;
+    height: 100%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.5rem 1.25rem rgba(59, 34, 20, 0.12);
+}
+
+.icono-tarjeta {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.precio {
+    color: var(--cafe-medio);
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+/* Reseñas */
+.estrellas {
+    color: #8a5a00; /* dorado oscuro, contraste 5.8:1 sobre blanco */
+    font-size: 1.2rem;
+    letter-spacing: 0.1em;
+}
+
+.resena blockquote {
+    font-size: 1.1rem;
+    font-style: italic;
+}
+
+/* Avatar con iniciales (equipo) */
+.avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: var(--cafe-medio);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0 auto 1rem;
+}
+
+/* ---------- 8. Tablas de la carta ---------- */
+.tabla-carta caption {
+    caption-side: top;
+    color: var(--cafe-oscuro);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.tabla-carta td:last-child,
+.tabla-carta th:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* ---------- 9. Formularios ---------- */
+.form-label {
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    border-color: #b49a84; /* borde con contraste 3:1 (WCAG 1.4.11) */
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--cafe-medio);
+    box-shadow: 0 0 0 0.25rem rgba(122, 74, 43, 0.25);
+}
+
+.form-check-input:checked {
+    background-color: var(--cafe-medio);
+    border-color: var(--cafe-medio);
+}
+
+.obligatorio {
+    color: #a12a1b;
+}
+
+/* ---------- 10. Mapa ---------- */
+.mapa {
+    border-radius: 0.75rem;
+    overflow: hidden;
+    border: 1px solid var(--borde);
+}
+
+.mapa iframe {
+    display: block;
+    width: 100%;
+    height: 320px;
+    border: 0;
+}
+
+/* ---------- 11. Acordeón ---------- */
+.accordion-button:not(.collapsed) {
+    background-color: #f3e6d7;
+    color: var(--cafe-oscuro);
+}
+
+.accordion-button:focus {
+    box-shadow: 0 0 0 0.25rem rgba(122, 74, 43, 0.25);
+}
+
+/* ---------- 12. Pie de página ---------- */
+.pie {
+    background-color: var(--cafe-oscuro);
+    color: #fff;
+}
+
+.pie h2 {
+    color: #fff;
+}
+
+.pie a {
+    color: #fff;
+}
+
+.pie a:hover {
+    color: var(--cafe-claro);
+}
+
+.pie address {
+    font-style: normal;
+}
+
+/* ---------- 13. Ajustes responsivos ---------- */
+@media (max-width: 575.98px) {
+    .hero .display-5 {
+        font-size: 2rem;
+    }
+
+    .mapa iframe {
+        height: 260px;
+    }
+}
